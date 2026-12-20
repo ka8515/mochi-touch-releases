@@ -1,4 +1,4 @@
-# Mochi Touch · Official Releases
+# Mochi Touch 쨌 Official Releases
 
 Official Windows 10/11 (64-bit) PC Agent installer releases for **Mochi Touch**.
 

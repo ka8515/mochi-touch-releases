@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -22,22 +22,35 @@
     margin: 0;
     background: var(--bg);
     color: var(--text);
-    font-family: "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-family: "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", "Hiragino Sans", "Microsoft YaHei", sans-serif;
     line-height: 1.6;
   }
-  .wrap { max-width: 900px; margin: 0 auto; padding: 36px 20px 64px; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 32px 20px 64px; }
   .top {
-    display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 12px; margin-bottom: 24px;
   }
   .brand {
     display: inline-flex; align-items: center; gap: 10px;
     font-size: 20px; font-weight: 800; color: var(--text); text-decoration: none;
   }
   .brand img { width: 32px; height: 32px; border-radius: 8px; }
-  .brand span { color: var(--accent); }
-  .nav { display: flex; gap: 14px; align-items: center; }
+  .brand .accent { color: var(--accent); }
+  .nav { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
   .nav a { color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 600; }
   .nav a:hover { color: var(--accent); }
+  .lang-select {
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 6px 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+  }
+  .lang-select:focus, .lang-select:hover { border-color: var(--accent); }
   .hero {
     background: linear-gradient(145deg, #211c18, #181411);
     border: 1px solid var(--border);
@@ -46,7 +59,7 @@
     margin-bottom: 20px;
   }
   .hero h1 { margin: 0 0 10px; font-size: 29px; line-height: 1.28; }
-  .hero p { margin: 0 0 20px; color: var(--muted); font-size: 15px; }
+  .hero .sub { margin: 0 0 22px; color: var(--muted); font-size: 15px; }
   .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
   .btn {
     display: inline-flex; align-items: center; gap: 8px;
@@ -58,7 +71,7 @@
   .btn.primary { background: var(--accent); color: #1a140f; border-color: var(--accent); }
   .btn.primary:hover { filter: brightness(1.06); }
   .notice {
-    margin-top: 16px;
+    margin-top: 18px;
     padding: 14px 16px;
     border-radius: 14px;
     background: rgba(56, 189, 248, 0.08);
@@ -71,7 +84,7 @@
     background: rgba(255, 255, 255, 0.08);
     padding: 1px 6px; border-radius: 6px; font-size: 12px; color: #f8fafc;
   }
-  .notice p { margin: 4px 0 0; color: #cbd5e1; font-size: 12.5px; }
+  .notice p { margin: 5px 0 0; color: #cbd5e1; font-size: 12.5px; }
   .grid {
     display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 12px; margin-bottom: 20px;
@@ -98,69 +111,306 @@
   <div class="top">
     <a class="brand" href="index.html">
       <img src="icon.png" alt="Mochi Touch icon" />
-      <span>Mochi <span style="color:var(--accent)">Touch</span></span>
+      <span>Mochi <span class="accent">Touch</span></span>
     </a>
     <div class="nav">
-      <a href="https://github.com/ka8515/mochi-touch-releases/releases/latest">Releases</a>
-      <a href="privacy.html">개인정보처리방침 / Privacy Policy</a>
+      <a href="https://github.com/ka8515/mochi-touch-releases/releases/latest" data-i18n="navReleases">Releases</a>
+      <a id="privacyNav" href="privacy.html" data-i18n="navPrivacy">Privacy Policy</a>
+      <select id="langSelect" class="lang-select" aria-label="Language">
+        <option value="ko">한국어</option>
+        <option value="en">English</option>
+        <option value="ja">日本語</option>
+        <option value="zh">中文 (简体)</option>
+        <option value="es">Español</option>
+        <option value="pt">Português</option>
+        <option value="de">Deutsch</option>
+        <option value="fr">Français</option>
+      </select>
     </div>
   </div>
 
   <div class="hero">
-    <h1>스마트폰을 PC 무선 컨트롤러로<br />Turn Your Phone into a Wireless PC Controller</h1>
-    <p>
-      정밀 터치패드 · 100칸 매크로 덱 · 무선 PC 마이크 &amp; 음성 변조 · 실시간 PC 하드웨어 모니터링 · 8개 언어 지원.<br />
-      Precision Trackpad · 100-Slot Macro Deck · Wireless PC Mic &amp; Voice Changer · Live PC Hardware Monitor (Local Wi-Fi · 8 Languages).
+    <h1 data-i18n="heroTitle">Turn Your Phone into a Wireless PC Controller</h1>
+    <p class="sub" data-i18n="heroSub">
+      Precision Trackpad · 100-Slot Macro Deck · Wireless PC Mic &amp; Voice Changer · Live PC Hardware Monitor · Local Wi-Fi · 8 Languages.
     </p>
     <div class="cta-row">
-      <a class="btn primary" href="https://github.com/ka8515/mochi-touch-releases/releases/latest/download/MochiTouch-Setup.exe">Windows PC 에이전트 다운로드 (MochiTouch-Setup.exe)</a>
-      <a class="btn" href="https://github.com/ka8515/mochi-touch-releases/releases/latest">릴리즈 노트 &amp; SHA-256</a>
-      <a class="btn" href="privacy.html">개인정보처리방침 / Privacy Policy</a>
+      <a class="btn primary" href="https://github.com/ka8515/mochi-touch-releases/releases/latest/download/MochiTouch-Setup.exe" data-i18n="btnDownload">Download Windows PC Agent (MochiTouch-Setup.exe)</a>
+      <a class="btn" href="https://github.com/ka8515/mochi-touch-releases/releases/latest" data-i18n="btnReleases">Release Notes &amp; SHA-256</a>
+      <a id="privacyBtn" class="btn" href="privacy.html" data-i18n="navPrivacy">Privacy Policy</a>
     </div>
 
     <div class="notice">
-      <strong>Windows SmartScreen 안내 · Windows SmartScreen Notice</strong>
-      <p>
-        최초 실행 시 파란색 <strong>"Windows의 PC 보호"</strong> 창이 나타나면 <code>추가 정보</code> → <code>실행</code>을 눌러 설치해 주세요.
-        (신규 독립 개발자 설치 파일에 표시되는 기본 평판 경고이며, GitHub Releases의 <code>SHA256SUMS.txt</code>로 파일 무결성을 확인할 수 있습니다.)
-      </p>
-      <p>
-        If Windows shows the blue <strong>"Windows protected your PC"</strong> SmartScreen dialog on first launch, click <code>More info</code> → <code>Run anyway</code>. You can verify the installer checksum via <code>SHA256SUMS.txt</code> on GitHub Releases.
-      </p>
+      <strong data-i18n="smartTitle">Windows SmartScreen Notice</strong>
+      <p data-i18n-html="smartBody"></p>
     </div>
   </div>
 
   <div class="grid">
     <div class="card">
-      <h3>정밀 터치패드 · Trackpad</h3>
-      <p>부드러운 1000Hz 보간 커서, 멀티터치 스크롤·줌·드래그, 실시간 키보드 입력.</p>
+      <h3 data-i18n="card1Title">Precision Trackpad</h3>
+      <p data-i18n="card1Body"></p>
     </div>
     <div class="card">
-      <h3>매크로 덱 · Macro Deck</h3>
-      <p>최대 100개 버튼, 복합 명령어 조합, 움직이는 GIF 아이콘, 폴더 탭 열기, PC 웹 편집기 실시간 동기화.</p>
+      <h3 data-i18n="card2Title">Custom Macro Deck</h3>
+      <p data-i18n="card2Body"></p>
     </div>
     <div class="card">
-      <h3>무선 마이크 · Wireless Mic</h3>
-      <p>48kHz 저지연 오디오 전송, PC 스피커 실시간 모니터링, 6종 실시간 음성 변조, 24-bit WAV 로컬 녹음.</p>
+      <h3 data-i18n="card3Title">Wireless PC Mic</h3>
+      <p data-i18n="card3Body"></p>
     </div>
     <div class="card">
-      <h3>PC 모니터링 · System Stats</h3>
-      <p>CPU·GPU·RAM·이더넷·저장장치(NVMe/SATA/USB) 사용률 및 온도를 한눈에 확인.</p>
+      <h3 data-i18n="card4Title">Live PC Monitor</h3>
+      <p data-i18n="card4Body"></p>
     </div>
   </div>
 
   <div class="steps">
-    <h2>빠른 연결 방법 · Quick Setup</h2>
+    <h2 data-i18n="stepsTitle">Quick Setup</h2>
     <ol>
-      <li>Windows 10/11 (64-bit) PC에 <strong>MochiTouch-Setup.exe</strong>를 설치하고 실행합니다.</li>
-      <li>스마트폰과 PC를 <strong>같은 Wi-Fi 네트워크</strong>에 연결합니다.</li>
-      <li>Android 앱에서 발견된 PC를 선택하고, PC에 표시된 <strong>6자리 PIN 번호</strong>를 입력하면 바로 연결됩니다.</li>
+      <li data-i18n-html="step1"></li>
+      <li data-i18n-html="step2"></li>
+      <li data-i18n-html="step3"></li>
     </ol>
   </div>
 
   <footer>
-    © 2026 Mochi Touch · <a href="https://github.com/ka8515/mochi-touch-releases/releases/latest">GitHub Releases</a> · <a href="privacy.html">Privacy Policy / 개인정보처리방침</a>
+    © 2026 Mochi Touch ·
+    <a href="https://github.com/ka8515/mochi-touch-releases/releases/latest" data-i18n="navReleases">Releases</a> ·
+    <a id="privacyFoot" href="privacy.html" data-i18n="navPrivacy">Privacy Policy</a> ·
+    <a href="mailto:mochitouch26@gmail.com">mochitouch26@gmail.com</a>
   </footer>
 </div>
+
+<script>
+const SITE_I18N = {
+  ko: {
+    pageTitle: 'Mochi Touch · PC 에이전트 다운로드 및 안내',
+    navReleases: '릴리즈',
+    navPrivacy: '개인정보처리방침',
+    heroTitle: '스마트폰을 PC 무선 컨트롤러로',
+    heroSub: '정밀 터치패드 · 100칸 매크로 덱 · 무선 PC 마이크 & 음성 변조 · 실시간 PC 하드웨어 모니터링 · 로컬 Wi-Fi 전용 · 8개 언어 지원.',
+    btnDownload: 'Windows PC 에이전트 다운로드 (MochiTouch-Setup.exe)',
+    btnReleases: '릴리즈 노트 & SHA-256',
+    smartTitle: 'Windows SmartScreen 안내',
+    smartBody: '최초 실행 시 파란색 <strong>"Windows의 PC 보호"</strong> 창이 나타나면 <code>추가 정보</code> → <code>실행</code>을 눌러 설치해 주세요. 신규 독립 개발자 설치 파일에 표시되는 기본 평판 경고이며, GitHub Releases의 <code>SHA256SUMS.txt</code>로 파일 무결성을 확인할 수 있습니다.',
+    card1Title: '정밀 터치패드',
+    card1Body: '부드러운 1000Hz 보간 커서, 두 손가락 스크롤·핀치 줌·드래그, 실시간 키보드 입력을 지원합니다.',
+    card2Title: '커스텀 매크로 덱',
+    card2Body: '최대 100개 버튼, 복합 명령어 조합, 움직이는 GIF 아이콘, 폴더 탭 열기, PC 웹 편집기 실시간 동기화를 제공합니다.',
+    card3Title: '무선 PC 마이크 & 음성 변조',
+    card3Body: '48kHz 저지연 오디오 전송, PC 스피커 실시간 모니터링, 6종 실시간 음성 변조, 24-bit WAV 로컬 녹음을 지원합니다.',
+    card4Title: '실시간 PC 모니터링',
+    card4Body: 'CPU·GPU·메모리·이더넷·저장장치(NVMe/SATA/USB) 사용률 및 온도를 한눈에 확인합니다.',
+    stepsTitle: '빠른 연결 방법',
+    step1: 'Windows 10/11 (64-bit) PC에 <strong>MochiTouch-Setup.exe</strong>를 설치하고 실행합니다.',
+    step2: '스마트폰과 PC를 <strong>같은 Wi-Fi 네트워크</strong>에 연결합니다.',
+    step3: 'Android 앱에서 발견된 PC를 선택하고, PC에 표시된 <strong>6자리 PIN 번호</strong>를 입력하면 바로 연결됩니다.',
+  },
+  en: {
+    pageTitle: 'Mochi Touch · PC Agent Download & Guide',
+    navReleases: 'Releases',
+    navPrivacy: 'Privacy Policy',
+    heroTitle: 'Turn Your Phone into a Wireless PC Controller',
+    heroSub: 'Precision Trackpad · 100-Slot Macro Deck · Wireless PC Mic & Voice Changer · Live PC Hardware Monitor · Local Wi-Fi Only · 8 Languages.',
+    btnDownload: 'Download Windows PC Agent (MochiTouch-Setup.exe)',
+    btnReleases: 'Release Notes & SHA-256',
+    smartTitle: 'Windows SmartScreen Notice',
+    smartBody: 'If Windows shows the blue <strong>"Windows protected your PC"</strong> SmartScreen dialog on first launch, click <code>More info</code> → <code>Run anyway</code>. This is a standard reputation prompt for new indie installers, and you can verify file integrity via <code>SHA256SUMS.txt</code> on GitHub Releases.',
+    card1Title: 'Precision Trackpad',
+    card1Body: 'Smooth 1000 Hz interpolated cursor tracking, two-finger scroll, pinch-to-zoom, hold-to-drag, and live keyboard typing.',
+    card2Title: 'Custom Macro Deck',
+    card2Body: 'Up to 100 slots, multi-step command combos, animated GIF icons, Explorer tab folders, and live PC browser editor sync.',
+    card3Title: 'Wireless PC Mic & Voice FX',
+    card3Body: 'Low-latency 48 kHz audio over Wi-Fi, live PC speaker monitoring, 6 live voice changer presets, and 24-bit local WAV recording.',
+    card4Title: 'Live PC Hardware Monitor',
+    card4Body: 'Monitor CPU, GPU, RAM, Ethernet throughput, and per-drive (NVMe/SATA/USB) usage & temperatures at a glance.',
+    stepsTitle: 'Quick Setup',
+    step1: 'Download and install <strong>MochiTouch-Setup.exe</strong> on your Windows 10/11 (64-bit) PC.',
+    step2: 'Connect your Android phone and Windows PC to the <strong>same Wi-Fi network</strong>.',
+    step3: 'Select your discovered PC in the Android app and enter the <strong>6-digit PIN</strong> shown on your PC.',
+  },
+  ja: {
+    pageTitle: 'Mochi Touch · PC エージェント ダウンロード＆ガイド',
+    navReleases: 'リリース',
+    navPrivacy: 'プライバシーポリシー',
+    heroTitle: 'スマホを PC 無線コントローラーに',
+    heroSub: '高精度タッチパッド・最大100枠マクロデッキ・無線 PC マイク＆ボイスチェンジャー・リアルタイム PC 監視・ローカル Wi-Fi 専用・8言語対応。',
+    btnDownload: 'Windows PC エージェントをダウンロード (MochiTouch-Setup.exe)',
+    btnReleases: 'リリースノート & SHA-256',
+    smartTitle: 'Windows SmartScreen について',
+    smartBody: '初回起動時に青い <strong>「Windows によって PC が保護されました」</strong> 画面が表示された場合は、<code>詳細情報</code> → <code>実行</code> をクリックしてください。個人開発の新規インストーラーに表示される標準警告であり、GitHub Releases の <code>SHA256SUMS.txt</code> でファイルの整合性を確認できます。',
+    card1Title: '高精度タッチパッド',
+    card1Body: 'なめらかな 1000Hz 補間カーソル、2本指スクロール・ピンチズーム・長押しドラッグ、リアルタイム文字入力に対応。',
+    card2Title: 'カスタム・マクロデッキ',
+    card2Body: '最大100ボタン、複数コマンドの連続実行、動く GIF アイコン、フォルダタブ表示、PC ブラウザ編集画面との双方向同期に対応。',
+    card3Title: '無線 PC マイク＆ボイスチェンジャー',
+    card3Body: '48kHz 低遅延音声送信、PC スピーカーのリアルタイム出力、6種のリアルタイム変調、24-bit WAV ローカル録音に対応。',
+    card4Title: 'リアルタイム PC 監視',
+    card4Body: 'CPU・GPU・メモリ・通信速度・ドライブ別（NVMe/SATA/USB）使用率と温度をひと目で確認できます。',
+    stepsTitle: 'かんたん接続手順',
+    step1: 'Windows 10/11 (64-bit) PC に <strong>MochiTouch-Setup.exe</strong> をインストールして起動します。',
+    step2: 'スマートフォンと PC を <strong>同じ Wi-Fi ネットワーク</strong>に接続します。',
+    step3: 'Android アプリで検出された PC を選び、PC に表示された <strong>6桁の PIN コード</strong>を入力すると接続されます。',
+  },
+  zh: {
+    pageTitle: 'Mochi Touch · 电脑代理下载与使用指南',
+    navReleases: '版本发布',
+    navPrivacy: '隐私政策',
+    heroTitle: '将手机变成电脑无线控制器',
+    heroSub: '精准触控板 · 100 格自定义宏面板 · 无线电脑麦克风与变声器 · 实时硬件监控 · 纯局域网 Wi-Fi · 支持 8 种语言。',
+    btnDownload: '下载 Windows 电脑代理 (MochiTouch-Setup.exe)',
+    btnReleases: '发布说明 & SHA-256',
+    smartTitle: 'Windows SmartScreen 提示',
+    smartBody: '首次运行若出现蓝色的 <strong>“Windows 已保护你的电脑”</strong> 提示框，请点击 <code>更多信息</code> → <code>仍要运行</code>。这是独立开发者新安装包的常规信誉提示，您可通过 GitHub Releases 上的 <code>SHA256SUMS.txt</code> 校验文件完整性。',
+    card1Title: '精准无线触控板',
+    card1Body: '流畅的 1000Hz 插值光标、双指滚动、双指缩放、长按拖拽以及手机键盘实时输入。',
+    card2Title: '自定义宏面板',
+    card2Body: '最多 100 个按键、多步复合命令、动态 GIF 图标、资源管理器标签页打开与电脑浏览器实时同步。',
+    card3Title: '无线麦克风与实时变声',
+    card3Body: '48kHz 低延迟局域网音频传输、电脑扬声器实时监听、6 种实时变声效果与 24-bit WAV 本地录音。',
+    card4Title: '实时硬件监控',
+    card4Body: '直观查看 CPU、GPU、内存、以太网速率及各硬盘（NVMe/SATA/USB）使用率与温度。',
+    stepsTitle: '快速连接步骤',
+    step1: '在 Windows 10/11 (64 位) 电脑上安装并运行 <strong>MochiTouch-Setup.exe</strong>。',
+    step2: '将手机与电脑连接至<strong>同一个 Wi-Fi 网络</strong>。',
+    step3: '在 Android 应用中选择发现的电脑，输入电脑显示的 <strong>6 位 PIN 码</strong>即可完成连接。',
+  },
+  es: {
+    pageTitle: 'Mochi Touch · Descarga y guía del agente de PC',
+    navReleases: 'Versiones',
+    navPrivacy: 'Política de privacidad',
+    heroTitle: 'Convierte tu móvil en un controlador inalámbrico de PC',
+    heroSub: 'Touchpad de precisión · Panel de macros de 100 botones · Micrófono inalámbrico y modulador de voz · Monitor de hardware en vivo · Solo Wi-Fi local · 8 idiomas.',
+    btnDownload: 'Descargar agente para Windows (MochiTouch-Setup.exe)',
+    btnReleases: 'Notas de versión y SHA-256',
+    smartTitle: 'Aviso de Windows SmartScreen',
+    smartBody: 'Si Windows muestra la ventana azul <strong>"Windows protegió su PC"</strong> la primera vez, haz clic en <code>Más información</code> → <code>Ejecutar de todas formas</code>. Es un aviso estándar para instaladores independientes nuevos y puedes verificar el archivo con <code>SHA256SUMS.txt</code> en GitHub Releases.',
+    card1Title: 'Touchpad de precisión',
+    card1Body: 'Cursor fluido interpolado a 1000 Hz, desplazamiento con dos dedos, pellizcar para zoom, arrastrar y teclado en tiempo real.',
+    card2Title: 'Panel de macros',
+    card2Body: 'Hasta 100 ranuras, combos multipaso, iconos GIF animados, carpetas en pestañas y sincronización en vivo con el navegador del PC.',
+    card3Title: 'Micrófono inalámbrico y efectos de voz',
+    card3Body: 'Audio de 48 kHz con baja latencia por Wi-Fi, monitoreo por altavoz del PC, 6 efectos de voz en vivo y grabación WAV de 24 bits.',
+    card4Title: 'Monitor de PC en vivo',
+    card4Body: 'Consulta uso y temperaturas de CPU, GPU, RAM, Ethernet y discos (NVMe/SATA/USB) de un vistazo.',
+    stepsTitle: 'Configuración rápida',
+    step1: 'Descarga e instala <strong>MochiTouch-Setup.exe</strong> en tu PC con Windows 10/11 (64 bits).',
+    step2: 'Conecta tu teléfono Android y tu PC a la <strong>misma red Wi-Fi</strong>.',
+    step3: 'Selecciona tu PC en la app de Android e introduce el <strong>PIN de 6 dígitos</strong> mostrado en el PC.',
+  },
+  pt: {
+    pageTitle: 'Mochi Touch · Download e guia do agente de PC',
+    navReleases: 'Versões',
+    navPrivacy: 'Política de Privacidade',
+    heroTitle: 'Transforme seu celular em um controle sem fio para PC',
+    heroSub: 'Touchpad de precisão · Painel de macros com 100 slots · Microfone sem fio e modulador de voz · Monitor de hardware ao vivo · Somente Wi-Fi local · 8 idiomas.',
+    btnDownload: 'Baixar agente para Windows (MochiTouch-Setup.exe)',
+    btnReleases: 'Notas da versão e SHA-256',
+    smartTitle: 'Aviso do Windows SmartScreen',
+    smartBody: 'Se o Windows exibir a tela azul <strong>"O Windows protegeu o computador"</strong> na primeira execução, clique em <code>Mais informações</code> → <code>Executar assim mesmo</code>. É um aviso padrão para instaladores independentes novos e você pode conferir a integridade pelo <code>SHA256SUMS.txt</code> no GitHub Releases.',
+    card1Title: 'Touchpad de precisão',
+    card1Body: 'Cursor fluido interpolado a 1000 Hz, rolagem com dois dedos, pinça para zoom, arrastar e digitação ao vivo pelo celular.',
+    card2Title: 'Painel de macros',
+    card2Body: 'Até 100 botões, combos de múltiplos comandos, ícones GIF animados, pastas em abas e sincronização ao vivo no navegador do PC.',
+    card3Title: 'Microfone sem fio e efeitos de voz',
+    card3Body: 'Áudio de 48 kHz com baixa latência via Wi-Fi, retorno no alto-falante do PC, 6 efeitos de voz ao vivo e gravação WAV de 24 bits.',
+    card4Title: 'Monitor de PC ao vivo',
+    card4Body: 'Acompanhe uso e temperaturas de CPU, GPU, RAM, Ethernet e discos (NVMe/SATA/USB) em tempo real.',
+    stepsTitle: 'Configuração rápida',
+    step1: 'Baixe e instale o <strong>MochiTouch-Setup.exe</strong> no seu PC Windows 10/11 (64 bits).',
+    step2: 'Conecte o celular Android e o PC à <strong>mesma rede Wi-Fi</strong>.',
+    step3: 'Selecione seu PC no app Android e digite o <strong>PIN de 6 dígitos</strong> exibido no PC.',
+  },
+  de: {
+    pageTitle: 'Mochi Touch · PC-Agent Download & Anleitung',
+    navReleases: 'Releases',
+    navPrivacy: 'Datenschutz',
+    heroTitle: 'Mach dein Smartphone zum kabellosen PC-Controller',
+    heroSub: 'Präzises Touchpad · 100-Tasten-Makro-Deck · Funkmikrofon & Stimmverzerrer · Live-Hardware-Monitor · Nur lokales WLAN · 8 Sprachen.',
+    btnDownload: 'Windows PC-Agent herunterladen (MochiTouch-Setup.exe)',
+    btnReleases: 'Release Notes & SHA-256',
+    smartTitle: 'Hinweis zu Windows SmartScreen',
+    smartBody: 'Falls Windows beim ersten Start das blaue Fenster <strong>„Der Computer wurde durch Windows geschützt“</strong> anzeigt, klicke auf <code>Weitere Informationen</code> → <code>Trotzdem ausführen</code>. Dies ist ein üblicher Hinweis für neue unabhängige Installer; die Prüfsumme findest du in <code>SHA256SUMS.txt</code> auf GitHub Releases.',
+    card1Title: 'Präzises Touchpad',
+    card1Body: 'Flüssiger 1000-Hz-Cursor, Zwei-Finger-Scrollen, Pinch-to-Zoom, Halten zum Ziehen und Live-Tastatureingabe.',
+    card2Title: 'Anpassbares Makro-Deck',
+    card2Body: 'Bis zu 100 Tasten, Mehrschritt-Befehlskombos, animierte GIF-Icons, Explorer-Tabs und Live-Sync mit dem PC-Browser-Editor.',
+    card3Title: 'Funkmikrofon & Stimmeffekte',
+    card3Body: '48-kHz-Audio mit geringer Latenz über WLAN, Live-Lautsprecherausgabe am PC, 6 Stimmeffekte und lokale 24-Bit-WAV-Aufnahme.',
+    card4Title: 'Live-PC-Monitor',
+    card4Body: 'CPU-, GPU-, RAM-, Ethernet- und Laufwerksauslastung sowie Temperaturen (NVMe/SATA/USB) auf einen Blick.',
+    stepsTitle: 'Schnelleinrichtung',
+    step1: 'Lade <strong>MochiTouch-Setup.exe</strong> auf deinem Windows-10/11-PC (64-Bit) herunter und installiere es.',
+    step2: 'Verbinde Smartphone und Windows-PC mit demselben <strong>WLAN-Netzwerk</strong>.',
+    step3: 'Wähle deinen gefundenen PC in der Android-App aus und gib die am PC angezeigte <strong>6-stellige PIN</strong> ein.',
+  },
+  fr: {
+    pageTitle: 'Mochi Touch · Téléchargement et guide de l’agent PC',
+    navReleases: 'Versions',
+    navPrivacy: 'Confidentialité',
+    heroTitle: 'Transformez votre smartphone en contrôleur PC sans fil',
+    heroSub: 'Pavé tactile précis · Deck de macros 100 touches · Micro PC sans fil & modulateur de voix · Moniteur matériel en direct · Wi-Fi local uniquement · 8 langues.',
+    btnDownload: 'Télécharger l’agent Windows (MochiTouch-Setup.exe)',
+    btnReleases: 'Notes de version & SHA-256',
+    smartTitle: 'Avis Windows SmartScreen',
+    smartBody: 'Si Windows affiche la fenêtre bleue <strong>« Windows a protégé votre ordinateur »</strong> au premier lancement, cliquez sur <code>Informations complémentaires</code> → <code>Exécuter quand même</code>. Il s’agit d’un avis standard pour les nouveaux programmes indépendants ; vérifiez l’intégrité avec <code>SHA256SUMS.txt</code> sur GitHub Releases.',
+    card1Title: 'Pavé tactile précis',
+    card1Body: 'Curseur fluide interpolé à 1000 Hz, défilement à deux doigts, pincement pour zoomer, glisser-déposer et clavier en direct.',
+    card2Title: 'Deck de macros',
+    card2Body: 'Jusqu’à 100 touches, combos multi-commandes, icônes GIF animées, onglets de l’Explorateur et synchronisation en direct.',
+    card3Title: 'Micro sans fil & effets vocaux',
+    card3Body: 'Audio 48 kHz faible latence en Wi-Fi, écoute directe sur haut-parleur PC, 6 effets vocaux en temps réel et WAV 24 bits local.',
+    card4Title: 'Moniteur PC en direct',
+    card4Body: 'Suivez en temps réel l’utilisation et les températures CPU, GPU, RAM, Ethernet et disques (NVMe/SATA/USB).',
+    stepsTitle: 'Configuration rapide',
+    step1: 'Téléchargez et installez <strong>MochiTouch-Setup.exe</strong> sur votre PC Windows 10/11 (64 bits).',
+    step2: 'Connectez votre téléphone Android et votre PC au <strong>même réseau Wi-Fi</strong>.',
+    step3: 'Sélectionnez votre PC dans l’application Android et saisissez le <strong>code PIN à 6 chiffres</strong> affiché sur le PC.',
+  },
+};
+
+const SUPPORTED = Object.keys(SITE_I18N);
+
+function detectLang() {
+  const q = new URLSearchParams(location.search).get('lang');
+  if (q && SUPPORTED.includes(q.toLowerCase())) return q.toLowerCase();
+  try {
+    const saved = localStorage.getItem('mochi_site_lang');
+    if (saved && SUPPORTED.includes(saved)) return saved;
+  } catch (_) {}
+  const nav = (navigator.language || 'en').toLowerCase();
+  const base = nav.split('-')[0];
+  return SUPPORTED.includes(base) ? base : 'en';
+}
+
+function applyLang(code, persist) {
+  const lang = SUPPORTED.includes(code) ? code : 'en';
+  const dict = SITE_I18N[lang];
+  document.documentElement.lang = lang;
+  document.title = dict.pageTitle;
+  const sel = document.getElementById('langSelect');
+  if (sel) sel.value = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.getAttribute('data-i18n');
+    if (dict[k] !== undefined) el.textContent = dict[k];
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => {
+    const k = el.getAttribute('data-i18n-html');
+    if (dict[k] !== undefined) el.innerHTML = dict[k];
+  });
+  const privHref = 'privacy.html?lang=' + encodeURIComponent(lang);
+  ['privacyNav', 'privacyBtn', 'privacyFoot'].forEach(id => {
+    const a = document.getElementById(id);
+    if (a) a.href = privHref;
+  });
+  if (persist) {
+    try { localStorage.setItem('mochi_site_lang', lang); } catch (_) {}
+  }
+}
+
+document.getElementById('langSelect').addEventListener('change', e => applyLang(e.target.value, true));
+applyLang(detectLang(), false);
+</script>
 </body>
 </html>
