@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mochi Touch · Privacy Policy / 개인정보처리방침</title>
+<style>
+  :root {
+    --bg: #141210;
+    --panel: #1d1916;
+    --card: #25201c;
+    --border: #38302a;
+    --text: #f4ede4;
+    --muted: #a3988c;
+    --accent: #e7a15a;
+    --ok: #4fd1a5;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    line-height: 1.7;
+  }
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(29, 25, 22, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 20px;
+  }
+  .head-in {
+    max-width: 860px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .brand { font-size: 17px; font-weight: 800; color: var(--text); text-decoration: none; }
+  .brand span { color: var(--accent); }
+  .lang-btns { display: flex; gap: 6px; }
+  .lang-btns button {
+    border: 1px solid var(--border); background: var(--card); color: var(--muted);
+    padding: 6px 12px; border-radius: 999px; cursor: pointer; font-size: 12.5px; font-weight: 700;
+  }
+  .lang-btns button.active {
+    border-color: var(--accent); color: var(--accent); background: rgba(231, 161, 90, 0.14);
+  }
+  main { max-width: 860px; margin: 0 auto; padding: 28px 20px 60px; }
+  .hero {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 18px;
+    padding: 24px; margin-bottom: 20px;
+  }
+  .hero h1 { margin: 0 0 8px; font-size: 24px; }
+  .meta { color: var(--muted); font-size: 13px; }
+  .pill {
+    display: inline-block; margin-top: 12px; padding: 5px 12px; border-radius: 999px;
+    background: rgba(79, 209, 165, 0.12); border: 1px solid rgba(79, 209, 165, 0.4);
+    color: var(--ok); font-size: 12.5px; font-weight: 700;
+  }
+  section {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
+    padding: 20px 24px; margin-bottom: 16px;
+  }
+  h2 { margin: 0 0 10px; font-size: 17px; color: var(--accent); }
+  ul { margin: 8px 0 0; padding-left: 20px; }
+  li { margin-bottom: 6px; }
+  p { margin: 8px 0; color: #e2d8cc; }
+  code {
+    background: var(--card); border: 1px solid var(--border);
+    padding: 2px 6px; border-radius: 6px; font-size: 12.5px; color: var(--accent);
+  }
+  footer {
+    text-align: center; color: var(--muted); font-size: 12.5px; margin-top: 28px;
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+</style>
+</head>
+<body>
+<header>
+  <div class="head-in">
+    <a class="brand" href="index.html">Mochi <span>Touch</span></a>
+    <div class="lang-btns">
+      <button type="button" id="btnKo" class="active" onclick="setLang('ko')">한국어</button>
+      <button type="button" id="btnEn" onclick="setLang('en')">English</button>
+    </div>
+  </div>
+</header>
+
+<main id="langKo">
+  <div class="hero">
+    <h1>개인정보처리방침 (Privacy Policy)</h1>
+    <div class="meta">적용 앱: Mochi Touch (Android 앱 및 Windows PC 에이전트) · 시행일: 2026-12-18</div>
+    <div class="pill">외부 서버 전송 없음 · 광고/추적 SDK 없음 · 로컬 Wi-Fi 전용</div>
+  </div>
+
+  <section>
+    <h2>1. 수집하는 개인정보</h2>
+    <p><strong>Mochi Touch는 사용자의 어떠한 개인정보도 개발자 서버나 제3자 외부 서버로 수집·저장·전송하지 않습니다.</strong></p>
+    <ul>
+      <li>회원가입, 로그인, 계정 연동이 필요하지 않습니다.</li>
+      <li>광고 SDK, 분석/추적 SDK(Analytics), 외부 클라우드 업로드 기능을 포함하지 않습니다.</li>
+      <li>모든 통신은 사용자가 직접 연결한 <strong>동일 로컬 Wi-Fi 네트워크(LAN)</strong> 내의 스마트폰과 사용자 본인 Windows PC 사이에서만 이루어집니다.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>2. 마이크 오디오 및 권한 사용 안내</h2>
+    <p>Mochi Touch는 사용자가 선택한 기능을 수행하기 위해 아래 권한만을 기기 내에서 사용합니다.</p>
+    <ul>
+      <li><code>RECORD_AUDIO</code> (마이크): 사용자가 앱에서 <strong>마이크 기능을 직접 켠 동안에만</strong> 음성을 입력받아 로컬 Wi-Fi를 통해 사용자 본인의 PC 에이전트로 실시간 전송합니다. 음성 데이터는 외부 서버로 전송되지 않으며, WAV 파일 저장은 사용자가 PC/앱에서 녹음 저장 옵션을 켠 경우에만 사용자 PC의 지정 폴더에 로컬로 저장됩니다.</li>
+      <li><code>FOREGROUND_SERVICE</code> / <code>FOREGROUND_SERVICE_MICROPHONE</code>: 화면이 꺼지거나 다른 앱을 사용하는 동안에도 사용자가 켠 PC 무선 마이크 연결이 끊기지 않도록 상태바 알림과 함께 실행합니다. 사용자가 마이크를 끄면 즉시 종료됩니다.</li>
+      <li><code>INTERNET</code> / <code>ACCESS_WIFI_STATE</code> / <code>ACCESS_NETWORK_STATE</code> / <code>CHANGE_WIFI_MULTICAST_STATE</code>: 같은 Wi-Fi 네트워크에 있는 사용자의 Windows PC 에이전트를 탐색(UDP)하고 터치패드·매크로·PC 하드웨어 정보를 주고받기 위해 사용합니다.</li>
+      <li><code>POST_NOTIFICATIONS</code>: Android 13 이상에서 마이크 포그라운드 서비스 실행 알림을 표시하기 위해 사용합니다.</li>
+      <li><code>WAKE_LOCK</code>: 매크로 덱·PC 모니터링·마이크 사용 중 연결 및 화면 유지를 위해 사용합니다.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>3. 기기 내 로컬 저장 데이터</h2>
+    <ul>
+      <li>스마트폰 앱: 마지막 연결 PC 주소, 페어링 토큰, 매크로 덱 구성 및 프리셋, 언어·감도·화면 설정은 기기 내 <code>SharedPreferences</code>에만 저장되며, 앱 삭제 시 함께 삭제됩니다.</li>
+      <li>Windows PC 에이전트: 매크로 덱 구성, 명령어 보관함, 언어·녹음 폴더 설정, 페어링 토큰은 사용자 PC의 <code>%APPDATA%\MochiTouch</code> 폴더에만 저장됩니다.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>4. 인앱 결제 (Google Play Billing)</h2>
+    <p>Mochi Touch Pro 영구 해제 결제는 전적으로 <strong>Google Play 결제 시스템</strong>을 통해 안전하게 처리됩니다. 개발자는 사용자의 신용카드 번호, 계좌 정보, 청구지 주소 등 결제 수단 정보를 수집하거나 저장하지 않으며, Google Play가 반환하는 구매 완료 여부만 기기 내에서 확인합니다.</p>
+  </section>
+
+  <section>
+    <h2>5. 제3자 제공 및 아동 보호</h2>
+    <p>Mochi Touch는 어떠한 개인정보도 수집하지 않으므로 제3자에게 제공하거나 판매하는 정보가 없으며, 만 13세 미만 아동의 개인정보도 수집하지 않습니다.</p>
+  </section>
+
+  <section>
+    <h2>6. 문의처</h2>
+    <p>개인정보처리방침이나 앱 사용에 관한 문의는 아래 이메일로 연락해 주세요.</p>
+    <p>이메일: <code>support@mochitouch.app</code> <em>(출시 전 본인 실제 이메일로 교체해 주세요)</em></p>
+  </section>
+
+  <footer>
+    <a href="index.html">← Mochi Touch 홈 및 PC 에이전트 다운로드 안내</a>
+  </footer>
+</main>
+
+<main id="langEn" style="display:none;">
+  <div class="hero">
+    <h1>Privacy Policy</h1>
+    <div class="meta">Applies to: Mochi Touch (Android App &amp; Windows PC Agent) · Effective Date: December 18, 2026</div>
+    <div class="pill">No External Servers · No Ads or Tracking · Local Wi-Fi Only</div>
+  </div>
+
+  <section>
+    <h2>1. Information We Collect</h2>
+    <p><strong>Mochi Touch does not collect, store, or transmit any personal information to the developer or any third-party servers.</strong></p>
+    <ul>
+      <li>No account registration or login is required.</li>
+      <li>No advertising SDKs, analytics trackers, or external cloud uploads are included.</li>
+      <li>All communication happens strictly between your smartphone and your own Windows PC over your <strong>local Wi-Fi network (LAN)</strong>.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>2. Microphone Audio &amp; Permissions</h2>
+    <p>Mochi Touch requests only the permissions required to deliver user-initiated features:</p>
+    <ul>
+      <li><code>RECORD_AUDIO</code>: Captures audio <strong>only while the user actively turns on the Mic feature</strong>, streaming it directly to the user's own PC over local Wi-Fi. Audio is never sent to any external server. Local WAV files are written only on the user's own PC if the user enables recording save.</li>
+      <li><code>FOREGROUND_SERVICE</code> / <code>FOREGROUND_SERVICE_MICROPHONE</code>: Keeps the user-initiated wireless PC microphone active with a visible notification while the screen is off or in the background. Stops immediately when the user turns off the mic.</li>
+      <li><code>INTERNET</code> / <code>ACCESS_WIFI_STATE</code> / <code>ACCESS_NETWORK_STATE</code> / <code>CHANGE_WIFI_MULTICAST_STATE</code>: Used solely to discover and communicate with the user's Mochi Touch PC Agent on the same local Wi-Fi network.</li>
+      <li><code>POST_NOTIFICATIONS</code>: Displays the active microphone foreground service notification on Android 13+.</li>
+      <li><code>WAKE_LOCK</code>: Prevents interruptions during wireless microphone streaming or optional Keep Screen On mode.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>3. Local On-Device Storage</h2>
+    <ul>
+      <li>Android app: Last PC host, local pairing token, macro deck buttons/presets, and app preferences are stored solely in local <code>SharedPreferences</code> and removed when the app is uninstalled.</li>
+      <li>Windows PC Agent: Macro decks, command library, language/recording settings, and pairing token are stored solely in <code>%APPDATA%\MochiTouch</code> on your PC.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>4. In-App Purchases (Google Play Billing)</h2>
+    <p>Optional Mochi Touch Pro lifetime purchases are processed exclusively by <strong>Google Play Billing</strong>. The developer never collects, accesses, or stores your payment card details or billing address; the app only checks purchase entitlement locally through Google Play.</p>
+  </section>
+
+  <section>
+    <h2>5. Third-Party Sharing &amp; Children's Privacy</h2>
+    <p>Because Mochi Touch collects no personal data, no data is shared with or sold to third parties, and no data is collected from children under 13.</p>
+  </section>
+
+  <section>
+    <h2>6. Contact</h2>
+    <p>If you have any questions about this Privacy Policy, please contact:</p>
+    <p>Email: <code>support@mochitouch.app</code> <em>(Replace with your real support email before publishing)</em></p>
+  </section>
+
+  <footer>
+    <a href="index.html">← Back to Mochi Touch Home &amp; PC Agent Download</a>
+  </footer>
+</main>
+
+<script>
+function setLang(code) {
+  const isEn = code === 'en';
+  document.documentElement.lang = isEn ? 'en' : 'ko';
+  document.getElementById('langKo').style.display = isEn ? 'none' : 'block';
+  document.getElementById('langEn').style.display = isEn ? 'block' : 'none';
+  document.getElementById('btnKo').classList.toggle('active', !isEn);
+  document.getElementById('btnEn').classList.toggle('active', isEn);
+}
+if (location.search.includes('lang=en') || (navigator.language && !navigator.language.toLowerCase().startsWith('ko'))) {
+  setLang('en');
+}
+</script>
+</body>
+</html>
