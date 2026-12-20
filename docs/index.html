@@ -59,7 +59,14 @@
     margin-bottom: 20px;
   }
   .hero h1 { margin: 0 0 10px; font-size: 29px; line-height: 1.28; }
-  .hero .sub { margin: 0 0 22px; color: var(--muted); font-size: 15px; }
+  .hero .sub { margin: 0 0 16px; color: var(--muted); font-size: 15px; }
+  .compat-pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    margin: 0 0 18px; padding: 6px 12px; border-radius: 999px;
+    background: rgba(231, 161, 90, 0.12);
+    border: 1px solid rgba(231, 161, 90, 0.42);
+    color: var(--accent); font-size: 12.5px; font-weight: 700;
+  }
   .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
   .btn {
     display: inline-flex; align-items: center; gap: 8px;
@@ -134,6 +141,7 @@
     <p class="sub" data-i18n="heroSub">
       Precision Trackpad · 100-Slot Macro Deck · Wireless PC Mic &amp; Voice Changer · Live PC Hardware Monitor · Local Wi-Fi · 8 Languages.
     </p>
+    <div class="compat-pill" data-i18n="compatPill">Windows 10/11 (64-bit) · Android Only (iOS not supported yet)</div>
     <div class="cta-row">
       <a class="btn primary" href="https://github.com/ka8515/mochi-touch-releases/releases/latest/download/MochiTouch-Setup.exe" data-i18n="btnDownload">Download Windows PC Agent (MochiTouch-Setup.exe)</a>
       <a class="btn" href="https://github.com/ka8515/mochi-touch-releases/releases/latest" data-i18n="btnReleases">Release Notes &amp; SHA-256</a>
@@ -190,6 +198,7 @@ const SITE_I18N = {
     navPrivacy: '개인정보처리방침',
     heroTitle: '스마트폰을 PC 무선 컨트롤러로',
     heroSub: '정밀 터치패드 · 100칸 매크로 덱 · 무선 PC 마이크 & 음성 변조 · 실시간 PC 하드웨어 모니터링 · 로컬 Wi-Fi 전용 · 8개 언어 지원.',
+    compatPill: '지원 환경: Windows 10/11 (64-bit) · Android 전용 (현재 iOS 미지원)',
     btnDownload: 'Windows PC 에이전트 다운로드 (MochiTouch-Setup.exe)',
     btnReleases: '릴리즈 노트 & SHA-256',
     smartTitle: 'Windows SmartScreen 안내',
@@ -213,6 +222,7 @@ const SITE_I18N = {
     navPrivacy: 'Privacy Policy',
     heroTitle: 'Turn Your Phone into a Wireless PC Controller',
     heroSub: 'Precision Trackpad · 100-Slot Macro Deck · Wireless PC Mic & Voice Changer · Live PC Hardware Monitor · Local Wi-Fi Only · 8 Languages.',
+    compatPill: 'Supported: Windows 10/11 (64-bit) · Android Only (iOS not supported yet)',
     btnDownload: 'Download Windows PC Agent (MochiTouch-Setup.exe)',
     btnReleases: 'Release Notes & SHA-256',
     smartTitle: 'Windows SmartScreen Notice',
@@ -236,6 +246,7 @@ const SITE_I18N = {
     navPrivacy: 'プライバシーポリシー',
     heroTitle: 'スマホを PC 無線コントローラーに',
     heroSub: '高精度タッチパッド・最大100枠マクロデッキ・無線 PC マイク＆ボイスチェンジャー・リアルタイム PC 監視・ローカル Wi-Fi 専用・8言語対応。',
+    compatPill: '対応環境: Windows 10/11 (64-bit) · Android 専用（現在 iOS 非対応）',
     btnDownload: 'Windows PC エージェントをダウンロード (MochiTouch-Setup.exe)',
     btnReleases: 'リリースノート & SHA-256',
     smartTitle: 'Windows SmartScreen について',
@@ -259,6 +270,7 @@ const SITE_I18N = {
     navPrivacy: '隐私政策',
     heroTitle: '将手机变成电脑无线控制器',
     heroSub: '精准触控板 · 100 格自定义宏面板 · 无线电脑麦克风与变声器 · 实时硬件监控 · 纯局域网 Wi-Fi · 支持 8 种语言。',
+    compatPill: '支持平台：Windows 10/11 (64 位) · 仅支持 Android（暂不支持 iOS）',
     btnDownload: '下载 Windows 电脑代理 (MochiTouch-Setup.exe)',
     btnReleases: '发布说明 & SHA-256',
     smartTitle: 'Windows SmartScreen 提示',
@@ -282,6 +294,7 @@ const SITE_I18N = {
     navPrivacy: 'Política de privacidad',
     heroTitle: 'Convierte tu móvil en un controlador inalámbrico de PC',
     heroSub: 'Touchpad de precisión · Panel de macros de 100 botones · Micrófono inalámbrico y modulador de voz · Monitor de hardware en vivo · Solo Wi-Fi local · 8 idiomas.',
+    compatPill: 'Compatible con: Windows 10/11 (64 bits) · Solo Android (iOS aún no compatible)',
     btnDownload: 'Descargar agente para Windows (MochiTouch-Setup.exe)',
     btnReleases: 'Notas de versión y SHA-256',
     smartTitle: 'Aviso de Windows SmartScreen',
@@ -305,6 +318,7 @@ const SITE_I18N = {
     navPrivacy: 'Política de Privacidade',
     heroTitle: 'Transforme seu celular em um controle sem fio para PC',
     heroSub: 'Touchpad de precisão · Painel de macros com 100 slots · Microfone sem fio e modulador de voz · Monitor de hardware ao vivo · Somente Wi-Fi local · 8 idiomas.',
+    compatPill: 'Compatível com: Windows 10/11 (64 bits) · Somente Android (iOS ainda não suportado)',
     btnDownload: 'Baixar agente para Windows (MochiTouch-Setup.exe)',
     btnReleases: 'Notas da versão e SHA-256',
     smartTitle: 'Aviso do Windows SmartScreen',
@@ -328,6 +342,7 @@ const SITE_I18N = {
     navPrivacy: 'Datenschutz',
     heroTitle: 'Mach dein Smartphone zum kabellosen PC-Controller',
     heroSub: 'Präzises Touchpad · 100-Tasten-Makro-Deck · Funkmikrofon & Stimmverzerrer · Live-Hardware-Monitor · Nur lokales WLAN · 8 Sprachen.',
+    compatPill: 'Unterstützt: Windows 10/11 (64-Bit) · Nur Android (iOS derzeit nicht unterstützt)',
     btnDownload: 'Windows PC-Agent herunterladen (MochiTouch-Setup.exe)',
     btnReleases: 'Release Notes & SHA-256',
     smartTitle: 'Hinweis zu Windows SmartScreen',
@@ -351,6 +366,7 @@ const SITE_I18N = {
     navPrivacy: 'Confidentialité',
     heroTitle: 'Transformez votre smartphone en contrôleur PC sans fil',
     heroSub: 'Pavé tactile précis · Deck de macros 100 touches · Micro PC sans fil & modulateur de voix · Moniteur matériel en direct · Wi-Fi local uniquement · 8 langues.',
+    compatPill: 'Compatible : Windows 10/11 (64 bits) · Android uniquement (iOS non pris en charge)',
     btnDownload: 'Télécharger l’agent Windows (MochiTouch-Setup.exe)',
     btnReleases: 'Notes de version & SHA-256',
     smartTitle: 'Avis Windows SmartScreen',
